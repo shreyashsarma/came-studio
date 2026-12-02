@@ -1,0 +1,389 @@
+
+/* =========================================
+   CAME STUDIO — SELECTED WORKS
+========================================= */
+
+.selected-works-page {
+  width: 100%;
+  background: #F8F7F4;
+}
+
+/* =========================================
+   CINEMATIC OPENING
+========================================= */
+
+.selected-works-hero {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+  height: 100vh;
+  height: 100svh;
+
+  overflow: hidden;
+  isolation: isolate;
+
+  background: #292622;
+}
+
+.selected-works-background {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+
+  background:
+    linear-gradient(
+      rgba(0, 0, 0, 0.22),
+      rgba(0, 0, 0, 0.22)
+    ),
+    url('./assets/images/image05.webp')
+    center / cover no-repeat;
+
+  transform: scale(1.08);
+  animation: selectedWorksZoom 18s ease-out forwards;
+}
+
+/* INTRODUCTION */
+
+.selected-works-intro {
+  position: relative;
+  z-index: 2;
+
+  text-align: center;
+  color: #F8F7F4;
+
+  opacity: 1;
+  animation: selectedWorksReveal 1.5s ease 0.3s both;
+}
+
+.selected-works-intro h1 {
+  margin: 0;
+
+  font-family: "aileron", sans-serif;
+  font-size: clamp(54px, 10vw, 142px);
+  font-weight: 400;
+
+  line-height: 1;
+  letter-spacing: -0.075em;
+}
+/* WORDMARK HOME NAVIGATION */
+
+.selected-works-home {
+  display: inline-block;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+
+  font: inherit;
+  letter-spacing: inherit;
+  line-height: inherit;
+
+  cursor: pointer;
+  transition: opacity 350ms ease;
+}
+
+.selected-works-home:hover {
+  opacity: 0.68;
+}
+
+.selected-works-home:focus-visible {
+  outline: 1px solid #F8F7F4;
+  outline-offset: 8px;
+}
+
+.selected-works-intro p {
+  margin: 18px 0 0;
+
+  font-family: "amandine", Georgia, serif;
+  font-size: clamp(18px, 2vw, 25px);
+
+  letter-spacing: 0.02em;
+}
+
+/* SCROLL INDICATOR */
+
+.selected-works-scroll {
+  position: absolute;
+  bottom: 34px;
+  left: 50%;
+
+  width: 1px;
+  height: 42px;
+
+  background: rgba(248, 247, 244, 0.3);
+  overflow: hidden;
+}
+
+.selected-works-scroll span {
+  display: block;
+  width: 100%;
+  height: 50%;
+
+  background: #F8F7F4;
+  animation: scrollIndicator 1.8s ease-in-out infinite;
+}
+
+/* =========================================
+   PROJECT ARCHIVE
+========================================= */
+
+.projects-archive {
+  width: 100%;
+  padding: 110px 5.5% 160px;
+  background: #F8F7F4;
+}
+
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: 1.5%;
+  row-gap: 0;
+
+  width: 100%;
+  max-width: 1600px;
+  margin: 0 auto;
+}
+
+.project-item {
+  min-width: 0;
+}
+
+
+.project-image {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  appearance: none;
+  cursor: pointer;
+  overflow: hidden;
+
+  background-color: transparent;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+
+  transition: filter 500ms ease;
+  text-align: initial;
+}
+
+
+/* IMAGE PROPORTIONS */
+
+.project-pairis .project-image {
+  aspect-ratio: 4 / 5;
+}
+
+.project-mauritiuss .project-image {
+  aspect-ratio: 3 / 4;
+}
+
+.project-came .project-image {
+  aspect-ratio: 16 / 10;
+}
+
+.project-valentine .project-image {
+  aspect-ratio: 4 / 5;
+}
+
+.project-madascar .project-image {
+  aspect-ratio: 3 / 4;
+}
+
+.project-alethe .project-image {
+  aspect-ratio: 4 / 5;
+}
+
+/* PROJECT WORDMARKS */
+
+.project-name {
+  position: absolute;
+  right: 18px;
+  top: 50%;
+
+  margin: 0;
+  color: #FFFFFF;
+
+  font-family: "aileron", sans-serif;
+  font-size: clamp(13px, 1.5vw, 21px);
+  font-weight: 400;
+
+  letter-spacing: 0.04em;
+  text-align: right;
+
+  writing-mode: vertical-rl;
+  transform: translateY(-50%);
+
+  text-shadow: 0 1px 12px rgba(0, 0, 0, 0.25);
+}
+
+/* ASYMMETRICAL PLACEMENT */
+
+.project-pairis {
+  grid-column: 2 / span 4;
+}
+
+.project-mauritiuss {
+  grid-column: 8 / span 4;
+  margin-top: 190px;
+}
+
+.project-came {
+  grid-column: 4 / span 6;
+  margin-top: 190px;
+}
+
+.project-valentine {
+  grid-column: 1 / span 4;
+  margin-top: 180px;
+}
+
+.project-madascar {
+  grid-column: 8 / span 4;
+  margin-top: 160px;
+}
+
+.project-alethe {
+  grid-column: 4 / span 6;
+  margin-top: 190px;
+}
+
+/* HOVER */
+
+.project-item:hover .project-image {
+  filter: brightness(0.92);
+}
+
+/* =========================================
+   ANIMATIONS
+========================================= */
+
+@keyframes selectedWorksZoom {
+  from {
+    transform: scale(1.08);
+  }
+
+  to {
+    transform: scale(1);
+  }
+}
+
+@keyframes selectedWorksReveal {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scrollIndicator {
+  from {
+    transform: translateY(-100%);
+  }
+
+  to {
+    transform: translateY(200%);
+  }
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 900px) {
+  .projects-archive {
+    padding: 90px 5% 120px;
+  }
+
+  .project-mauritiuss,
+  .project-came {
+    margin-top: 130px;
+  }
+
+  .project-valentine,
+  .project-madascar {
+    margin-top: 120px;
+  }
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 600px) {
+  .projects-archive {
+    padding: 65px 6% 90px;
+  }
+
+  .projects-grid {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    column-gap: 3%;
+  }
+
+  .project-pairis {
+    grid-column: 1 / span 4;
+  }
+
+  .project-mauritiuss {
+    grid-column: 3 / span 4;
+    margin-top: 95px;
+  }
+
+  .project-came {
+    grid-column: 1 / span 6;
+    margin-top: 100px;
+  }
+
+  .project-valentine {
+    grid-column: 1 / span 4;
+    margin-top: 100px;
+  }
+
+  .project-madascar {
+    grid-column: 3 / span 4;
+    margin-top: 95px;
+  }
+
+  .project-alethe {
+  grid-column: 1 / span 6;
+  margin-top: 100px;
+}
+}
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .selected-works-background,
+  .selected-works-intro,
+  .selected-works-scroll span {
+    animation: none;
+  }
+
+  .selected-works-intro {
+    opacity: 1;
+    transform: none;
+  }
+
+  .selected-works-background {
+    transform: none;
+  }
+
+  .selected-works-home {
+    transition: none;
+  }
+}

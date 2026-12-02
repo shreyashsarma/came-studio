@@ -1,0 +1,1293 @@
+@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Italiana&display=swap");
+
+.valentine-page {
+  --v-black: #050507;
+  --v-basalt: #08080a;
+  --v-charcoal: #0d0d10;
+  --v-white: #fff;
+  --v-muted: #87878c;
+  --v-line: rgba(255, 255, 255, 0.17);
+  --v-line-soft: rgba(255, 255, 255, 0.09);
+  --v-display: "Italiana", "Times New Roman", serif;
+  --v-mono: "IBM Plex Mono", "Courier New", monospace;
+
+  min-height: 100vh;
+  overflow: clip;
+  background: var(--v-black);
+  color: var(--v-white);
+  font-family: var(--v-mono);
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+  -webkit-font-smoothing: antialiased;
+}
+
+.valentine-page *,
+.valentine-page *::before,
+.valentine-page *::after {
+  box-sizing: border-box;
+}
+
+.valentine-page button,
+.valentine-page input {
+  color: inherit;
+  font: inherit;
+}
+
+.valentine-page button {
+  cursor: pointer;
+}
+
+.valentine-page img,
+.valentine-page video {
+  display: block;
+  max-width: 100%;
+}
+
+.valentine-page button:focus-visible,
+.valentine-page a:focus-visible,
+.valentine-page input:focus-visible {
+  outline: 1px solid var(--v-white);
+  outline-offset: 4px;
+}
+
+/* Header */
+
+.valentine-header {
+  position: absolute;
+  z-index: 10;
+  top: 0;
+  left: 0;
+  display: grid;
+  width: 100%;
+  min-height: 78px;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 28px;
+  padding: 0 clamp(20px, 4.5vw, 76px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+  background: linear-gradient(
+    180deg,
+    rgba(5, 5, 7, 0.62),
+    rgba(5, 5, 7, 0.08)
+  );
+}
+
+.valentine-brand {
+  justify-self: start;
+  padding: 10px 0;
+  border: 0;
+  background: transparent;
+  font-family: var(--v-display) !important;
+  font-size: clamp(18px, 1.5vw, 23px) !important;
+  font-weight: 400 !important;
+  letter-spacing: 0.2em !important;
+  text-transform: uppercase;
+}
+
+.valentine-pronunciation {
+  color: rgba(255, 255, 255, 0.6);
+  font-family: var(--v-display);
+  font-size: 13px;
+  font-style: italic;
+  letter-spacing: 0.08em;
+}
+
+.valentine-store-nav {
+  display: flex;
+  justify-self: end;
+  align-items: center;
+  gap: clamp(16px, 2.5vw, 38px);
+}
+
+.valentine-store-nav button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 0;
+  border: 0;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.84);
+  font-size: 9px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  transition: color 200ms ease;
+}
+
+.valentine-store-nav button:hover {
+  color: var(--v-muted);
+}
+
+.valentine-store-nav button span {
+  color: var(--v-muted);
+  font-size: 8px;
+}
+
+/* Cinema-first opening */
+
+.valentine-hero {
+  position: relative;
+  display: grid;
+  min-height: 100svh;
+  place-items: center;
+  overflow: hidden;
+  background: var(--v-black);
+  isolation: isolate;
+}
+
+.valentine-hero-video {
+  position: absolute;
+  z-index: -2;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+  background: var(--v-black);
+}
+
+.valentine-hero-shade {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background:
+    linear-gradient(0deg, rgba(5, 5, 7, 0.74), transparent 34%),
+    linear-gradient(180deg, rgba(5, 5, 7, 0.24), transparent 25%);
+  pointer-events: none;
+}
+
+.valentine-hero-controls {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: flex;
+  min-height: 62px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 22px;
+  padding: 0 clamp(20px, 4.5vw, 76px);
+  border-top: 1px solid var(--v-line);
+  background: rgba(5, 5, 7, 0.48);
+  backdrop-filter: blur(12px);
+}
+
+.valentine-hero-controls button,
+.valentine-hero-controls a {
+  padding: 12px 0;
+  border: 0;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 9px;
+  letter-spacing: 0.2em;
+  text-decoration: none;
+  text-transform: uppercase;
+  transition: color 200ms ease;
+}
+
+.valentine-hero-controls button:hover,
+.valentine-hero-controls a:hover {
+  color: var(--v-white);
+}
+
+/* Shared editorial headings */
+
+.valentine-collection,
+.valentine-campaigns,
+.valentine-court,
+.valentine-garment-studies,
+.valentine-materials,
+.valentine-digital {
+  padding: clamp(84px, 10vw, 148px) clamp(20px, 7vw, 112px);
+}
+
+.valentine-section-heading {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(220px, 0.55fr);
+  align-items: end;
+  gap: 30px 8vw;
+  margin-bottom: clamp(46px, 7vw, 96px);
+}
+
+.valentine-eyebrow {
+  grid-column: 1 / -1;
+  display: block;
+  color: var(--v-muted);
+  font-size: 9px;
+  letter-spacing: 0.22em;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+.valentine-section-heading h1,
+.valentine-section-heading h2,
+.valentine-court-heading h2,
+.valentine-film-copy h2,
+.valentine-panel-title h2,
+.valentine-account-panel h2,
+.valentine-bag-panel h2,
+.valentine-product-copy h2 {
+  margin: 0;
+  font-family: var(--v-display);
+  font-size: clamp(50px, 8vw, 112px);
+  font-weight: 400;
+  letter-spacing: -0.035em;
+  line-height: 0.86;
+}
+
+.valentine-section-heading h1 i,
+.valentine-section-heading h2 i,
+.valentine-court-heading h2 i,
+.valentine-film-copy h2 i,
+.valentine-panel-title h2 i {
+  font-weight: 400;
+}
+
+.valentine-section-heading > p,
+.valentine-court-heading > p {
+  max-width: 340px;
+  justify-self: end;
+  margin: 0 0 4px;
+  color: rgba(255, 255, 255, 0.66);
+  font-size: 11px;
+  line-height: 1.9;
+}
+
+/* Product collection */
+
+.valentine-product-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: start;
+  gap: clamp(34px, 5vw, 76px) clamp(14px, 2.2vw, 32px);
+}
+
+.valentine-product-card {
+  display: block;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--v-white);
+  text-align: left;
+}
+
+.valentine-product-card-2,
+.valentine-product-card-5 {
+  margin-top: clamp(30px, 5vw, 72px);
+}
+
+.valentine-card-image {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  aspect-ratio: 0.78 / 1;
+  background: var(--v-charcoal);
+}
+
+.valentine-card-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+  transition:
+    transform 800ms cubic-bezier(0.2, 0.7, 0.2, 1),
+    opacity 350ms ease;
+}
+
+.valentine-product-card:hover .valentine-card-image img {
+  opacity: 0.74;
+  transform: scale(1.035);
+}
+
+.valentine-card-open {
+  position: absolute;
+  right: 16px;
+  bottom: 16px;
+  display: grid;
+  width: 38px;
+  height: 38px;
+  place-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  border-radius: 50%;
+  background: rgba(5, 5, 7, 0.38);
+  color: var(--v-white);
+  font-size: 19px;
+  font-weight: 300;
+  opacity: 0;
+  transform: translateY(5px);
+  transition:
+    opacity 220ms ease,
+    transform 220ms ease;
+  backdrop-filter: blur(7px);
+}
+
+.valentine-product-card:hover .valentine-card-open,
+.valentine-product-card:focus-visible .valentine-card-open {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.valentine-card-data {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 14px;
+  color: rgba(255, 255, 255, 0.84);
+  font-size: 9px;
+  letter-spacing: 0.08em;
+  line-height: 1.7;
+}
+
+.valentine-card-data > span:first-child > span {
+  margin-right: 10px;
+  color: var(--v-muted);
+  font-size: 8px;
+  letter-spacing: 0.16em;
+}
+
+.valentine-card-data > span:last-child {
+  flex: 0 0 auto;
+  color: var(--v-white);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Campaign folders */
+
+.valentine-campaigns,
+.valentine-garment-studies,
+.valentine-digital {
+  border-top: 1px solid var(--v-line-soft);
+}
+
+.valentine-campaign-heading {
+  grid-template-columns: minmax(0, 1fr) minmax(220px, 0.55fr);
+}
+
+.valentine-campaign-worlds {
+  display: grid;
+  gap: clamp(48px, 8vw, 116px);
+}
+
+.valentine-campaign-world {
+  min-width: 0;
+}
+
+.valentine-campaign-world h3 {
+  margin: 0 0 16px;
+  color: var(--v-muted);
+  font-family: var(--v-mono);
+  font-size: 9px;
+  font-weight: 400;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.valentine-campaign-world-2 {
+  width: 82%;
+  margin-left: auto;
+}
+
+.valentine-campaign-world-3 {
+  width: 90%;
+}
+
+.valentine-image-rail {
+  display: flex;
+  gap: clamp(12px, 1.8vw, 26px);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  padding: 0 0 12px;
+  scroll-snap-type: x mandatory;
+  scrollbar-color: rgba(255, 255, 255, 0.24) transparent;
+  scrollbar-width: thin;
+}
+
+.valentine-rail-image {
+  position: relative;
+  display: block;
+  flex: 0 0 auto;
+  width: clamp(220px, 27vw, 410px);
+  height: clamp(260px, 36vw, 520px);
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  background: var(--v-charcoal);
+  scroll-snap-align: start;
+}
+
+.valentine-rail-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition:
+    transform 800ms cubic-bezier(0.2, 0.7, 0.2, 1),
+    opacity 300ms ease;
+}
+
+.valentine-rail-image:hover img {
+  opacity: 0.72;
+  transform: scale(1.03);
+}
+
+.valentine-rail-open {
+  position: absolute;
+  right: 14px;
+  bottom: 14px;
+  display: grid;
+  width: 36px;
+  height: 36px;
+  place-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.68);
+  border-radius: 50%;
+  background: rgba(5, 5, 7, 0.42);
+  font-size: 13px;
+  opacity: 0;
+  transition: opacity 200ms ease;
+  backdrop-filter: blur(6px);
+}
+
+.valentine-rail-image:hover .valentine-rail-open,
+.valentine-rail-image:focus-visible .valentine-rail-open {
+  opacity: 1;
+}
+
+/* Tennis film and stills */
+
+.valentine-court {
+  border-top: 1px solid var(--v-line-soft);
+}
+
+.valentine-court-heading {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(220px, 0.55fr);
+  align-items: end;
+  gap: 30px 8vw;
+  margin-bottom: clamp(38px, 6vw, 84px);
+}
+
+.valentine-court-feature {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  background: var(--v-charcoal);
+  cursor: zoom-in;
+}
+
+.valentine-court-feature img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+  transition: opacity 300ms ease;
+}
+
+.valentine-court-feature:hover img {
+  opacity: 0.76;
+}
+
+.valentine-court-feature > span {
+  position: absolute;
+  right: 14px;
+  bottom: 14px;
+  padding: 9px 11px;
+  background: rgba(5, 5, 7, 0.7);
+  color: rgba(255, 255, 255, 0.75);
+  font-size: 8px;
+  letter-spacing: 0.18em;
+}
+
+.valentine-court-rail {
+  margin-top: clamp(14px, 2vw, 28px);
+}
+
+.valentine-court-rail .valentine-rail-image {
+  width: clamp(210px, 23vw, 340px);
+  height: clamp(190px, 24vw, 340px);
+}
+
+/* Extra tenniswear looks */
+
+.valentine-garment-rail .valentine-rail-image {
+  width: clamp(240px, 30vw, 450px);
+  height: clamp(300px, 40vw, 580px);
+}
+
+.valentine-garment-rail .valentine-rail-image img {
+  object-fit: contain;
+  background: var(--v-charcoal);
+}
+
+/* Materials */
+
+.valentine-materials {
+  display: grid;
+  grid-template-columns: minmax(220px, 0.7fr) minmax(0, 1fr);
+  gap: 48px 10vw;
+  border-top: 1px solid var(--v-line-soft);
+  border-bottom: 1px solid var(--v-line-soft);
+}
+
+.valentine-material-heading {
+  display: block;
+  margin: 0;
+}
+
+.valentine-material-heading .valentine-eyebrow {
+  margin-bottom: 38px;
+}
+
+.valentine-material-list {
+  align-self: end;
+  border-top: 1px solid var(--v-line);
+}
+
+.valentine-material-list > div {
+  display: grid;
+  grid-template-columns: 34px minmax(160px, 1fr) minmax(150px, 0.9fr);
+  align-items: center;
+  gap: 18px;
+  min-height: 62px;
+  border-bottom: 1px solid var(--v-line-soft);
+  color: var(--v-muted);
+  font-size: 8px;
+  letter-spacing: 0.12em;
+}
+
+.valentine-material-list b {
+  color: var(--v-white);
+  font-size: 8px;
+  font-weight: 400;
+  letter-spacing: 0.17em;
+}
+
+/* Website image archive */
+
+.valentine-website-rail .valentine-rail-image {
+  width: clamp(270px, 39vw, 590px);
+  height: clamp(220px, 31vw, 460px);
+  border: 1px solid var(--v-line-soft);
+}
+
+.valentine-website-rail .valentine-rail-image img {
+  object-fit: contain;
+  background: var(--v-charcoal);
+}
+
+/* Footer */
+
+.valentine-footer {
+  display: grid;
+  min-height: clamp(290px, 40vw, 540px);
+  grid-template-columns: 1fr auto 1fr;
+  grid-template-rows: auto 1fr auto;
+  align-items: center;
+  padding: 34px clamp(20px, 4.5vw, 76px);
+  text-align: center;
+}
+
+.valentine-footer-location {
+  grid-column: 1;
+  grid-row: 1;
+  justify-self: start;
+  color: var(--v-muted);
+  font-size: 8px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.valentine-footer > p {
+  grid-column: 1 / -1;
+  grid-row: 2;
+  align-self: end;
+  margin: 0;
+  font-family: var(--v-display);
+  font-size: clamp(56px, 15vw, 210px);
+  font-weight: 400;
+  letter-spacing: 0.18em;
+  line-height: 0.8;
+  white-space: nowrap;
+}
+
+.valentine-footer > i {
+  grid-column: 1 / -1;
+  grid-row: 3;
+  align-self: start;
+  color: var(--v-muted);
+  font-family: var(--v-display);
+  font-size: clamp(13px, 1.4vw, 18px);
+  letter-spacing: 0.08em;
+}
+
+.valentine-footer > button {
+  grid-column: 3;
+  grid-row: 1;
+  justify-self: end;
+  padding: 10px 0;
+  border: 0;
+  background: transparent;
+  font-size: 8px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.valentine-footer > button span {
+  margin-left: 8px;
+}
+
+/* Commerce overlays */
+
+.valentine-layer-backdrop {
+  position: fixed;
+  z-index: 30;
+  inset: 0;
+  display: flex;
+  justify-content: flex-end;
+  overflow-y: auto;
+  background: rgba(0, 0, 0, 0.76);
+  animation: valentine-fade-in 220ms ease both;
+  backdrop-filter: blur(8px);
+}
+
+.valentine-panel {
+  width: min(100%, 960px);
+  min-height: 100%;
+  padding: 22px clamp(20px, 4vw, 56px) 46px;
+  background: var(--v-basalt);
+  animation: valentine-panel-in 360ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.valentine-layer-header {
+  display: flex;
+  min-height: 54px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  border-bottom: 1px solid var(--v-line);
+  color: var(--v-muted);
+  font-size: 8px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.valentine-layer-header button {
+  padding: 10px 0;
+  border: 0;
+  background: transparent;
+  color: var(--v-white);
+  font-size: 8px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.valentine-layer-header button span {
+  margin-left: 6px;
+  font-size: 15px;
+}
+
+.valentine-panel-title {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 44px 0 30px;
+}
+
+.valentine-panel-title h2,
+.valentine-account-panel h2,
+.valentine-bag-panel h2 {
+  font-size: clamp(42px, 6vw, 76px);
+}
+
+.valentine-panel-title > span {
+  padding-bottom: 6px;
+  color: var(--v-muted);
+  font-size: 8px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.valentine-shop-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: start;
+  gap: 32px 16px;
+}
+
+/* Search */
+
+.valentine-search-panel {
+  width: min(100%, 720px);
+}
+
+.valentine-search-panel > label {
+  display: block;
+  margin: 70px 0 24px;
+  font-family: var(--v-display);
+  font-size: clamp(38px, 5vw, 62px);
+}
+
+.valentine-search-panel > input,
+.valentine-account-panel input {
+  width: 100%;
+  padding: 15px 0;
+  border: 0;
+  border-bottom: 1px solid var(--v-line);
+  border-radius: 0;
+  background: transparent;
+  color: var(--v-white);
+  font-size: 10px;
+  letter-spacing: 0.16em;
+}
+
+.valentine-search-panel > input::placeholder,
+.valentine-account-panel input::placeholder {
+  color: var(--v-muted);
+  opacity: 1;
+}
+
+.valentine-search-results {
+  margin-top: 26px;
+  border-top: 1px solid var(--v-line-soft);
+}
+
+.valentine-search-results button {
+  display: flex;
+  width: 100%;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 18px 0;
+  border: 0;
+  border-bottom: 1px solid var(--v-line-soft);
+  background: transparent;
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 9px;
+  text-align: left;
+}
+
+.valentine-search-results button:hover {
+  color: var(--v-white);
+}
+
+.valentine-search-results > p {
+  color: var(--v-muted);
+  font-size: 10px;
+}
+
+/* Account and bag */
+
+.valentine-account-panel,
+.valentine-bag-panel {
+  width: min(100%, 560px);
+}
+
+.valentine-account-panel h2,
+.valentine-bag-panel h2 {
+  margin: 58px 0 34px;
+}
+
+.valentine-account-panel > label {
+  display: block;
+  margin: 24px 0;
+  color: var(--v-muted);
+  font-size: 8px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.valentine-account-panel > label input {
+  display: block;
+  margin-top: 8px;
+}
+
+.valentine-account-panel > p,
+.valentine-account-panel [role="status"],
+.valentine-bag-panel [role="status"],
+.valentine-empty-bag {
+  color: var(--v-muted);
+  font-size: 10px;
+  line-height: 1.8;
+}
+
+.valentine-bag-lines {
+  margin: 0 0 32px;
+  border-top: 1px solid var(--v-line-soft);
+}
+
+.valentine-bag-lines > div {
+  display: grid;
+  grid-template-columns: 72px 1fr auto;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--v-line-soft);
+  color: rgba(255, 255, 255, 0.82);
+  font-size: 9px;
+}
+
+.valentine-bag-lines img {
+  width: 72px;
+  height: 90px;
+  background: var(--v-charcoal);
+  object-fit: contain;
+}
+
+.valentine-bag-lines small {
+  display: block;
+  margin-top: 8px;
+  color: var(--v-muted);
+  font-size: 8px;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+
+/* Product detail */
+
+.valentine-product-panel {
+  width: min(100%, 1100px);
+}
+
+.valentine-product-detail {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(270px, 0.9fr);
+  gap: clamp(28px, 5vw, 68px);
+  padding-top: 28px;
+}
+
+.valentine-product-image {
+  position: relative;
+  display: block;
+  width: 100%;
+  min-height: 420px;
+  max-height: min(72vh, 780px);
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  background: var(--v-charcoal);
+  cursor: zoom-in;
+}
+
+.valentine-product-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+  transition: transform 500ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.valentine-product-image.is-zoomed img {
+  transform: scale(1.7);
+}
+
+.valentine-product-image > span {
+  position: absolute;
+  right: 14px;
+  bottom: 14px;
+  padding: 8px 10px;
+  background: rgba(5, 5, 7, 0.78);
+  color: var(--v-white);
+  font-size: 8px;
+  letter-spacing: 0.17em;
+  text-transform: uppercase;
+}
+
+.valentine-product-copy {
+  align-self: center;
+  padding: 16px 0;
+}
+
+.valentine-product-copy > span {
+  color: var(--v-muted);
+  font-size: 8px;
+  letter-spacing: 0.2em;
+}
+
+.valentine-product-copy h2 {
+  margin: 18px 0 10px;
+  font-size: clamp(40px, 5vw, 68px);
+}
+
+.valentine-product-copy > b {
+  display: block;
+  margin-bottom: 24px;
+  font-size: 10px;
+  font-weight: 400;
+  letter-spacing: 0.16em;
+}
+
+.valentine-product-copy > p {
+  max-width: 360px;
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 10px;
+  line-height: 1.9;
+}
+
+.valentine-product-copy > small {
+  display: block;
+  margin-top: 18px;
+  color: var(--v-muted);
+  font-size: 8px;
+  letter-spacing: 0.08em;
+  line-height: 1.8;
+}
+
+.valentine-size-options {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin: 30px 0 18px;
+}
+
+.valentine-size-options button {
+  min-height: 42px;
+  padding: 8px 4px;
+  border: 1px solid var(--v-line);
+  background: transparent;
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 8px;
+  letter-spacing: 0.1em;
+  transition:
+    background 200ms ease,
+    color 200ms ease,
+    border-color 200ms ease;
+}
+
+.valentine-size-options button:hover,
+.valentine-size-options button.is-selected {
+  border-color: var(--v-white);
+  background: var(--v-white);
+  color: var(--v-black);
+}
+
+.valentine-primary {
+  display: flex;
+  width: 100%;
+  min-height: 48px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 16px;
+  border: 1px solid var(--v-white);
+  background: var(--v-white);
+  color: var(--v-black) !important;
+  font-size: 9px !important;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  transition:
+    background 200ms ease,
+    color 200ms ease,
+    opacity 200ms ease;
+}
+
+.valentine-primary:hover:not(:disabled) {
+  background: transparent;
+  color: var(--v-white) !important;
+}
+
+.valentine-primary:disabled {
+  cursor: not-allowed;
+  opacity: 0.38;
+}
+
+.valentine-product-copy .valentine-construction-note {
+  margin-top: 18px;
+  color: var(--v-muted);
+  font-size: 8px;
+  letter-spacing: 0.08em;
+}
+
+/* Image viewer */
+
+.valentine-image-viewer {
+  position: fixed;
+  z-index: 50;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: clamp(24px, 6vw, 88px);
+  background: rgba(5, 5, 7, 0.96);
+  animation: valentine-fade-in 180ms ease both;
+}
+
+.valentine-image-viewer-dialog {
+  position: relative;
+  display: grid;
+  width: 100%;
+  height: 100%;
+  place-items: center;
+}
+
+.valentine-image-viewer-dialog > img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+.valentine-image-viewer-close {
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  right: 0;
+  display: grid;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  border: 1px solid var(--v-line);
+  border-radius: 50%;
+  background: var(--v-black);
+  color: var(--v-white);
+  font-size: 25px;
+  font-weight: 300;
+}
+
+/* Motion */
+
+@keyframes valentine-fade-in {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes valentine-panel-in {
+  from {
+    opacity: 0.7;
+    transform: translateX(18px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Tablet */
+
+@media (max-width: 800px) {
+  .valentine-header {
+    min-height: 68px;
+    grid-template-columns: 1fr auto;
+    gap: 12px;
+    padding: 0 20px;
+  }
+
+  .valentine-pronunciation {
+    display: none;
+  }
+
+  .valentine-store-nav {
+    gap: clamp(12px, 2.8vw, 22px);
+  }
+
+  .valentine-store-nav button {
+    font-size: 8px;
+    letter-spacing: 0.14em;
+  }
+
+  .valentine-collection,
+  .valentine-campaigns,
+  .valentine-court,
+  .valentine-garment-studies,
+  .valentine-materials,
+  .valentine-digital {
+    padding: 76px 20px;
+  }
+
+  .valentine-section-heading,
+  .valentine-court-heading {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+
+  .valentine-section-heading > p,
+  .valentine-court-heading > p {
+    justify-self: start;
+    margin-top: 2px;
+  }
+
+  .valentine-materials {
+    grid-template-columns: 1fr;
+    gap: 42px;
+  }
+
+  .valentine-material-list {
+    width: 100%;
+  }
+
+  .valentine-product-detail {
+    grid-template-columns: minmax(0, 1fr) minmax(240px, 0.9fr);
+    gap: 28px;
+  }
+
+  .valentine-product-image {
+    min-height: 340px;
+  }
+}
+
+/* Mobile */
+
+@media (max-width: 560px) {
+  .valentine-header {
+    min-height: 88px;
+    grid-template-columns: 1fr;
+    align-content: center;
+    gap: 2px;
+  }
+
+  .valentine-brand {
+    padding: 4px 0;
+    font-size: 17px !important;
+    letter-spacing: 0.14em !important;
+  }
+
+  .valentine-store-nav {
+    justify-self: start;
+    gap: clamp(14px, 4vw, 24px);
+  }
+
+  .valentine-store-nav button {
+    font-size: 8px;
+    letter-spacing: 0.1em;
+  }
+
+  .valentine-hero {
+    min-height: 88svh;
+  }
+
+  .valentine-hero-controls {
+    min-height: 56px;
+    gap: 12px;
+  }
+
+  .valentine-hero-controls button,
+  .valentine-hero-controls a {
+    font-size: 8px;
+    letter-spacing: 0.1em;
+  }
+
+  .valentine-section-heading h1,
+  .valentine-section-heading h2,
+  .valentine-court-heading h2 {
+    font-size: clamp(50px, 14vw, 78px);
+  }
+
+  .valentine-product-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px 12px;
+  }
+
+  .valentine-product-card-2,
+  .valentine-product-card-5 {
+    margin-top: 28px;
+  }
+
+  .valentine-card-data {
+    gap: 6px;
+    font-size: 8px;
+    letter-spacing: 0.02em;
+  }
+
+  .valentine-card-data > span:first-child > span {
+    margin-right: 6px;
+    font-size: 7px;
+  }
+
+  .valentine-campaign-world-2,
+  .valentine-campaign-world-3 {
+    width: 100%;
+  }
+
+  .valentine-rail-image {
+    width: 78vw;
+    height: 100vw;
+    max-height: 500px;
+  }
+
+  .valentine-court-rail .valentine-rail-image {
+    width: 64vw;
+    height: 64vw;
+  }
+
+  .valentine-garment-rail .valentine-rail-image {
+    width: 76vw;
+    height: 98vw;
+    max-height: 500px;
+  }
+
+  .valentine-website-rail .valentine-rail-image {
+    width: 82vw;
+    height: 62vw;
+    max-height: 380px;
+  }
+
+  .valentine-court-feature {
+    aspect-ratio: 16 / 9;
+  }
+
+  .valentine-material-list > div {
+    grid-template-columns: 25px 1fr;
+    gap: 8px 12px;
+    padding: 14px 0;
+  }
+
+  .valentine-material-list > div > span:last-child {
+    grid-column: 2;
+    line-height: 1.6;
+  }
+
+  .valentine-footer {
+    min-height: 260px;
+    padding: 28px 18px;
+  }
+
+  .valentine-footer > p {
+    font-size: clamp(40px, 12vw, 66px);
+    letter-spacing: 0.12em;
+  }
+
+  .valentine-footer-location,
+  .valentine-footer > button {
+    font-size: 7px;
+    letter-spacing: 0.1em;
+  }
+
+  .valentine-panel {
+    padding: 18px 18px 34px;
+  }
+
+  .valentine-panel-title {
+    align-items: start;
+    flex-direction: column;
+    padding: 34px 0 24px;
+  }
+
+  .valentine-shop-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px 12px;
+  }
+
+  .valentine-product-detail {
+    grid-template-columns: 1fr;
+  }
+
+  .valentine-product-image {
+    min-height: 300px;
+    max-height: 56svh;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .valentine-page *,
+  .valentine-page *::before,
+  .valentine-page *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

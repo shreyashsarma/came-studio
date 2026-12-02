@@ -1,0 +1,372 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500&display=swap');
+
+.mauritiuss-page {
+  --mauritiuss-espresso: #141312;
+  --mauritiuss-sable: #1b1918;
+  --mauritiuss-carbon: #24211f;
+  --mauritiuss-umber: #2e2a27;
+  --mauritiuss-ivory: #f6f1ec;
+  --mauritiuss-font: "Plus Jakarta Sans", sans-serif;
+
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  overflow: clip;
+  background: var(--mauritiuss-espresso);
+  color: var(--mauritiuss-ivory);
+  font-family: var(--mauritiuss-font);
+}
+
+.mauritiuss-navigation {
+  position: fixed;
+  z-index: 10;
+  top: 0;
+  left: 0;
+  display: flex;
+  width: 100%;
+  min-height: 72px;
+  align-items: center;
+  padding: 0 5.2%;
+}
+
+.mauritiuss-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 0;
+  border: 0;
+  background: transparent;
+  color: var(--mauritiuss-ivory);
+  font: 400 10px/1 var(--mauritiuss-font);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: opacity 250ms ease;
+}
+
+.mauritiuss-back:hover { opacity: 0.65; }
+
+.mauritiuss-back span:first-child {
+  font-size: 16px;
+  transition: transform 250ms ease;
+}
+
+.mauritiuss-back:hover span:first-child { transform: translateX(-4px); }
+
+.mauritiuss-introduction {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  width: 100%;
+  height: 100svh;
+  min-height: 560px;
+  place-items: center;
+  overflow: hidden;
+  background: var(--mauritiuss-espresso);
+}
+
+.mauritiuss-intro-montage {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 50% 48%, var(--mauritiuss-carbon), transparent 68%),
+    var(--mauritiuss-espresso);
+  transition:
+    filter 1.8s cubic-bezier(0.2, 0.7, 0.2, 1),
+    transform 1.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.mauritiuss-intro-image {
+  position: absolute;
+  top: var(--montage-y);
+  left: var(--montage-x);
+  display: block;
+  width: var(--montage-width);
+  max-height: 44vh;
+  object-fit: contain;
+  opacity: 0;
+  filter: saturate(0.76) contrast(0.96);
+  transform: rotate(var(--montage-rotate));
+}
+
+.mauritiuss-page[data-phase="gather"] .mauritiuss-intro-image {
+  animation: mauritiuss-gather 1150ms cubic-bezier(0.16, 0.72, 0.25, 1) both;
+  animation-delay: var(--gather-delay);
+}
+
+@keyframes mauritiuss-gather {
+  0% {
+    opacity: 0;
+    transform:
+      translate(var(--from-x), var(--from-y))
+      rotate(calc(var(--montage-rotate) + 15deg))
+      scale(0.72);
+  }
+  28% { opacity: 0.82; }
+  100% {
+    opacity: 0.82;
+    transform: rotate(var(--montage-rotate)) scale(1);
+  }
+}
+
+.mauritiuss-page[data-phase="veil"] .mauritiuss-intro-image,
+.mauritiuss-page[data-phase="wordmark"] .mauritiuss-intro-image,
+.mauritiuss-page[data-phase="settled"] .mauritiuss-intro-image {
+  opacity: 0.78;
+}
+
+.mauritiuss-page[data-phase="veil"] .mauritiuss-intro-montage {
+  filter: blur(12px) brightness(0.66);
+  transform: scale(1.035);
+}
+
+.mauritiuss-page[data-phase="wordmark"] .mauritiuss-intro-montage,
+.mauritiuss-page[data-phase="settled"] .mauritiuss-intro-montage {
+  filter: blur(15px) brightness(0.52);
+  transform: scale(1.045);
+}
+
+.mauritiuss-intro-content {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: min(90%, 1100px);
+  text-align: center;
+  opacity: 0;
+  transform: translate(-50%, -50%) translateY(18px);
+}
+
+.mauritiuss-page[data-phase="wordmark"] .mauritiuss-intro-content,
+.mauritiuss-page[data-phase="settled"] .mauritiuss-intro-content {
+  animation: mauritiuss-title-in 1200ms cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
+}
+
+@keyframes mauritiuss-title-in {
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%) translateY(0);
+  }
+}
+
+.mauritiuss-intro-content h1 {
+  margin: 0;
+  color: var(--mauritiuss-ivory);
+  font-family: var(--mauritiuss-font);
+  font-size: clamp(52px, 8vw, 112px);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: 0.05em;
+  text-transform: lowercase;
+  text-shadow: 0 2px 34px rgb(20 19 18 / 35%);
+}
+
+.mauritiuss-intro-content p {
+  margin: 22px 0 0;
+  color: var(--mauritiuss-ivory);
+  font-size: clamp(10px, 1vw, 13px);
+  font-weight: 300;
+  line-height: 1.6;
+  letter-spacing: 0.14em;
+  text-transform: lowercase;
+  opacity: 0;
+}
+
+.mauritiuss-gallery {
+  position: relative;
+  isolation: isolate;
+  padding: 12vh 6% 16vh;
+  background:
+    radial-gradient(ellipse at 50% 38%, var(--mauritiuss-sable), transparent 62%),
+    var(--mauritiuss-espresso);
+}
+
+.mauritiuss-gallery-wordmark {
+  position: sticky;
+  z-index: 0;
+  top: 50vh;
+  display: flex;
+  height: 0;
+  justify-content: center;
+  overflow: visible;
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+.mauritiuss-gallery-wordmark span {
+  display: block;
+  color: var(--mauritiuss-ivory);
+  font-family: var(--mauritiuss-font);
+  font-size: clamp(7rem, 21vw, 24rem);
+  font-weight: 500;
+  line-height: 0.78;
+  letter-spacing: 0.05em;
+  opacity: 0.13;
+  text-transform: lowercase;
+  transform: translateY(-50%);
+}
+
+.mauritiuss-image-grid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 6vw 18px;
+  align-items: start;
+}
+
+.mauritiuss-image {
+  display: block;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  background: transparent;
+  cursor: zoom-in;
+  opacity: 0;
+  transform: translateY(28px) scale(0.985);
+  transition:
+    opacity 850ms cubic-bezier(0.2, 0.7, 0.2, 1) var(--reveal-delay, 0ms),
+    transform 1100ms cubic-bezier(0.2, 0.7, 0.2, 1) var(--reveal-delay, 0ms);
+}
+
+.mauritiuss-image.is-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.mauritiuss-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: saturate(0.82);
+  transition:
+    transform 1000ms cubic-bezier(0.2, 0.65, 0.3, 1),
+    filter 700ms ease;
+}
+
+.mauritiuss-image:hover img {
+  filter: saturate(1);
+  transform: scale(1.025);
+}
+
+.mauritiuss-image-1 { grid-column: 1 / 8; }
+.mauritiuss-image-2 { grid-column: 9 / 13; margin-top: 10vw; }
+.mauritiuss-image-3 { grid-column: 2 / 7; margin-top: 2vw; }
+.mauritiuss-image-4 { grid-column: 8 / 13; margin-top: 8vw; }
+.mauritiuss-image-5 { grid-column: 1 / 6; margin-top: 1vw; }
+.mauritiuss-image-6 { grid-column: 7 / 12; margin-top: 9vw; }
+
+.mauritiuss-image:focus-visible,
+.mauritiuss-back:focus-visible,
+.mauritiuss-lightbox-close:focus-visible {
+  outline: 1px solid var(--mauritiuss-ivory);
+  outline-offset: 5px;
+}
+
+.mauritiuss-lightbox {
+  position: fixed;
+  z-index: 20;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 6vh 5vw;
+  background: rgb(20 19 18 / 97%);
+  animation: mauritiuss-lightbox-in 350ms ease both;
+}
+
+@keyframes mauritiuss-lightbox-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.mauritiuss-lightbox > img {
+  display: block;
+  max-width: 100%;
+  max-height: 88vh;
+  object-fit: contain;
+  animation: mauritiuss-image-in 500ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+@keyframes mauritiuss-image-in {
+  from { opacity: 0; transform: scale(0.97); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.mauritiuss-lightbox-close {
+  position: absolute;
+  top: 18px;
+  right: 5%;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  background: transparent;
+  color: var(--mauritiuss-ivory);
+  font: 300 32px/1 var(--mauritiuss-font);
+  cursor: pointer;
+}
+
+@media (max-width: 800px) {
+  .mauritiuss-image-grid { gap: 5vw 12px; }
+  .mauritiuss-gallery-wordmark span { font-size: clamp(5.5rem, 20vw, 12rem); }
+}
+
+@media (max-width: 600px) {
+  .mauritiuss-navigation {
+    min-height: 60px;
+    padding: 0 5%;
+  }
+
+  .mauritiuss-back { font-size: 9px; }
+  .mauritiuss-introduction { min-height: 100svh; }
+
+  .mauritiuss-intro-image {
+    width: clamp(110px, 34vw, 220px);
+    max-height: 35vh;
+  }
+
+  .mauritiuss-intro-content h1 {
+    font-size: clamp(38px, 10vw, 62px);
+    letter-spacing: 0.05em;
+  }
+
+  .mauritiuss-intro-content p {
+    margin-top: 18px;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+  }
+
+  .mauritiuss-gallery { padding: 8vh 5% 11vh; }
+
+  .mauritiuss-image-grid {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 32px 10px;
+  }
+
+  .mauritiuss-image-1 { grid-column: 1 / 7; }
+  .mauritiuss-image-2 { grid-column: 2 / 7; margin-top: 0; }
+  .mauritiuss-image-3 { grid-column: 1 / 6; margin-top: 0; }
+  .mauritiuss-image-4 { grid-column: 2 / 7; margin-top: 0; }
+  .mauritiuss-image-5 { grid-column: 1 / 6; margin-top: 0; }
+  .mauritiuss-image-6 { grid-column: 2 / 7; margin-top: 0; }
+
+  .mauritiuss-gallery-wordmark span {
+    font-size: clamp(4.5rem, 19vw, 8rem);
+    letter-spacing: 0.05em;
+  }
+
+  .mauritiuss-lightbox { padding: 8vh 4vw; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

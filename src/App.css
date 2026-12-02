@@ -1,0 +1,47 @@
+
+/* =========================================
+   CAME STUDIO — GLOBAL
+========================================= */
+
+:root {
+  --paper: #F8F7F4;
+  --ink: #171614;
+  --muted: #77736D;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  min-width: 320px;
+  min-height: 100%;
+  margin: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  min-height: 100svh;
+
+  background: var(--paper);
+  color: var(--ink);
+
+  font-family: "aileron", sans-serif;
+}
+
+button {
+  font: inherit;
+}
+
+.app {
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100svh;
+}

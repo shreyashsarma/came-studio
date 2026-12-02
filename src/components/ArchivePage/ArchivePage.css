@@ -1,0 +1,348 @@
+
+/* =========================================
+   CAME STUDIO — PAGE 02
+   EDITORIAL ARCHIVE
+========================================= */
+
+.archive-page {
+  width: 100%;
+  background: #F8F7F4;
+  overflow: clip;
+}
+
+/* =========================================
+   SECTION FOUNDATION
+========================================= */
+
+.archive-section {
+  position: relative;
+  display: flex;
+  align-items: center;
+
+  width: 100%;
+  min-height: 100svh;
+
+  overflow: clip;
+  isolation: isolate;
+
+  background: #F8F7F4;
+}
+
+/* =========================================
+   IMAGE LAYER
+========================================= */
+
+.archive-images {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.archive-image {
+  position: absolute;
+  overflow: hidden;
+
+  background-size: cover;
+  background-position: center;
+
+  opacity: 0;
+  transform: translateY(24px) scale(1.035);
+
+  transition:
+    opacity 1400ms ease,
+    transform 1800ms cubic-bezier(0.2, 0.65, 0.3, 1);
+}
+
+.archive-section.is-visible .archive-image {
+  opacity: 0.27;
+  transform: translateY(0) scale(1);
+}
+
+/* =========================================
+   SECTION TITLES
+========================================= */
+
+.archive-title {
+  position: absolute;
+  z-index: 2;
+
+  display: block;
+  width: max-content;
+  max-width: 90%;
+
+  color: #171614;
+
+  font-family: "amandine", Georgia, serif;
+  font-size: clamp(54px, 7.3vw, 106px);
+  font-weight: 400;
+
+  line-height: 1.2;
+  letter-spacing: -0.035em;
+
+  text-decoration: none;
+
+  opacity: 0;
+  transform: translateY(20px);
+
+  transition:
+    opacity 1100ms ease,
+    transform 1100ms cubic-bezier(0.2, 0.65, 0.3, 1);
+}
+
+.archive-section.is-visible .archive-title {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.archive-title:hover {
+  opacity: 0.55;
+  transition: opacity 350ms ease;
+}
+
+.archive-title:focus-visible {
+  outline: 1px solid #171614;
+  outline-offset: 12px;
+}
+
+/* =========================================
+   01 — SELECTED WORKS
+========================================= */
+
+.selected-section {
+  min-height: 100svh;
+}
+
+.selected-title {
+  top: 38%;
+  left: 7%;
+}
+
+.selected-image-one {
+  top: 8%;
+  right: 8%;
+  width: 25%;
+  aspect-ratio: 4 / 5;
+
+ background: url('./assets/image01.webp') center / cover no-repeat;
+}
+
+.selected-image-two {
+  bottom: 8%;
+  left: 17%;
+  width: 16%;
+  aspect-ratio: 3 / 4;
+
+  background: url('./assets/image02.webp') center / cover no-repeat;
+}
+
+/* =========================================
+   02 — CASE STUDIES
+========================================= */
+
+.case-section {
+  min-height: 105svh;
+}
+
+.case-title {
+  top: 36%;
+  right: 9%;
+  font-size: clamp(48px, 6.5vw, 94px);
+}
+
+.case-image-one {
+  top: 12%;
+  left: 9%;
+  width: 22%;
+  aspect-ratio: 3 / 4;
+
+  background: url('./assets/image07.webp') center / cover no-repeat;
+}
+
+.case-image-two {
+  right: 15%;
+  bottom: 7%;
+  width: 27%;
+  aspect-ratio: 5 / 4;
+
+  background: url('./assets/image03.webp') center / cover no-repeat;
+}
+
+
+/* =========================================
+   03 — STUDIO PRINCIPLES
+========================================= */
+
+.principles-section {
+  min-height: 105svh;
+}
+
+.principles-title {
+  top: 38%;
+  left: 12%;
+  font-size: clamp(43px, 6vw, 86px);
+}
+
+.principles-image-one {
+  top: 8%;
+  right: 11%;
+  width: 19%;
+  aspect-ratio: 4 / 5;
+
+  background: url('./assets/image04.webp') center / cover no-repeat;
+}
+
+.principles-image-two {
+  bottom: 7%;
+  left: 43%;
+  width: 24%;
+  aspect-ratio: 5 / 4;
+
+  background: url('./assets/image05.webp') center / cover no-repeat;
+}
+
+/* =========================================
+   04 — CONTACT
+========================================= */
+
+.contact-section {
+  min-height: 100svh;
+}
+
+.contact-title {
+  top: 38%;
+  right: 15%;
+  font-size: clamp(58px, 8vw, 112px);
+}
+
+.contact-image {
+  top: 12%;
+  left: 10%;
+  width: 25%;
+  aspect-ratio: 4 / 5;
+
+  background: url('./assets/image06.webp') center / cover no-repeat;
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 900px) {
+  .selected-title {
+    left: 6%;
+  }
+
+  .case-title {
+    right: 6%;
+  }
+
+  .principles-title {
+    left: 8%;
+  }
+
+  .contact-title {
+    right: 8%;
+  }
+
+  .selected-image-one {
+    width: 30%;
+  }
+
+  .case-image-two {
+    width: 32%;
+  }
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 600px) {
+  .archive-section {
+    min-height: 100svh;
+  }
+
+  .archive-title {
+    max-width: 88%;
+    font-size: clamp(42px, 10vw, 62px);
+  }
+
+  .selected-title {
+    top: 40%;
+    left: 6%;
+  }
+
+  .selected-image-one {
+    top: 10%;
+    right: 6%;
+    width: 38%;
+  }
+
+  .selected-image-two {
+    bottom: 9%;
+    left: 8%;
+    width: 28%;
+  }
+
+  .case-title {
+    top: 43%;
+    right: 6%;
+    font-size: clamp(38px, 9vw, 56px);
+  }
+
+  .case-image-one {
+    top: 9%;
+    left: 7%;
+    width: 31%;
+  }
+
+  .case-image-two {
+    right: 7%;
+    bottom: 8%;
+    width: 39%;
+  }
+
+  .principles-title {
+    top: 42%;
+    left: 7%;
+    font-size: clamp(36px, 8.5vw, 52px);
+  }
+
+  .principles-image-one {
+    top: 8%;
+    right: 7%;
+    width: 29%;
+  }
+
+  .principles-image-two {
+    bottom: 8%;
+    left: 15%;
+    width: 38%;
+  }
+
+  .contact-title {
+    top: 43%;
+    right: 8%;
+    font-size: clamp(46px, 10vw, 64px);
+  }
+
+  .contact-image {
+    top: 10%;
+    left: 7%;
+    width: 36%;
+  }
+}
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .archive-title,
+  .archive-image {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}

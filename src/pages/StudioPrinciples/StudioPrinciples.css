@@ -1,0 +1,196 @@
+.principles-page {
+  --principles-black: #000;
+  --principles-white: #fff;
+  --principles-rule: rgb(255 255 255 / 22%);
+
+  position: relative;
+  min-height: 100vh;
+  overflow: clip;
+  background: var(--principles-black);
+  color: var(--principles-white);
+  font-family: "aileron", Arial, sans-serif;
+}
+
+.principles-page *,
+.principles-page *::before,
+.principles-page *::after { box-sizing: border-box; }
+
+.principles-back {
+  position: fixed;
+  z-index: 20;
+  top: 28px;
+  left: 30px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 0;
+  border: 0;
+  background: transparent;
+  color: var(--principles-white);
+  font-family: "aileron", Arial, sans-serif;
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: .03em;
+  cursor: pointer;
+  transition: opacity 180ms ease;
+}
+
+.principles-back:hover { opacity: .58; }
+.principles-back span:first-child { font-size: 17px; }
+
+.principles-back:focus-visible {
+  outline: 1px solid var(--principles-white);
+  outline-offset: 6px;
+}
+
+.principles-fixed-wordmark {
+  position: fixed;
+  z-index: 0;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  color: var(--principles-white);
+  font-family: "amandine", Georgia, serif;
+  font-size: clamp(110px, 21vw, 310px);
+  font-weight: 400;
+  line-height: .68;
+  letter-spacing: -.065em;
+  opacity: .1;
+  pointer-events: none;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.principles-fixed-wordmark span + span { margin-top: .13em; }
+
+.principles-content {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 1440px);
+  margin: 0 auto;
+}
+
+.principles-intro {
+  display: flex;
+  min-height: 100svh;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-end;
+  padding: 150px 10% 15vh;
+}
+
+.principles-intro-label {
+  margin: 0 0 22px;
+  font-family: "aileron", Arial, sans-serif;
+  font-size: 10px;
+  letter-spacing: .1em;
+}
+
+.principles-intro-statement {
+  max-width: 760px;
+  margin: 0;
+  font-family: "aileron", Arial, sans-serif;
+  font-size: clamp(30px, 4.2vw, 58px);
+  font-weight: 300;
+  line-height: 1.12;
+  letter-spacing: -.045em;
+}
+
+.principles-section {
+  display: grid;
+  grid-template-columns: minmax(190px, .6fr) 1fr;
+  gap: 8%;
+  padding: 64px 10%;
+  border-top: 1px solid var(--principles-rule);
+}
+
+.principles-section h2 {
+  margin: 0;
+  font-family: "aileron", Arial, sans-serif;
+  font-size: clamp(15px, 1.3vw, 18px);
+  font-weight: 400;
+  line-height: 1.5;
+  letter-spacing: .01em;
+}
+
+.principles-section p {
+  max-width: 650px;
+  margin: 0;
+  color: rgb(255 255 255 / 88%);
+  font-family: "aileron", Arial, sans-serif;
+  font-size: clamp(16px, 1.45vw, 20px);
+  font-weight: 300;
+  line-height: 1.7;
+}
+
+.principles-closing {
+  position: relative;
+  display: grid;
+  min-height: 100svh;
+  place-items: center;
+  overflow: hidden;
+  margin-top: 12vh;
+  border-top: 1px solid var(--principles-rule);
+  padding: 80px 5%;
+}
+
+.principles-pronunciation {
+  position: absolute;
+  z-index: 1;
+  color: var(--principles-white);
+  font-family: "aileron", Arial, sans-serif;
+  font-size: clamp(130px, 27vw, 390px);
+  font-weight: 300;
+  line-height: .8;
+  letter-spacing: -.07em;
+  opacity: .28;
+  user-select: none;
+}
+
+.principles-closing-wordmark {
+  position: relative;
+  z-index: 2;
+  display: block;
+  max-width: 100%;
+  color: var(--principles-white);
+  font-family: "amandine", Georgia, serif;
+  font-size: clamp(80px, 15vw, 220px);
+  font-weight: 400;
+  line-height: .9;
+  letter-spacing: -.05em;
+  text-align: center;
+  white-space: nowrap;
+}
+
+@media (max-width: 900px) {
+  .principles-intro { padding-right: 8%; padding-left: 8%; }
+  .principles-section { grid-template-columns: minmax(150px, .55fr) 1fr; gap: 6%; padding: 54px 8%; }
+  .principles-fixed-wordmark { font-size: clamp(110px, 22vw, 230px); }
+  .principles-closing-wordmark { font-size: clamp(72px, 14vw, 150px); }
+}
+
+@media (max-width: 600px) {
+  .principles-back { top: 18px; left: 18px; gap: 8px; font-size: 11px; }
+  .principles-fixed-wordmark { font-size: 19vw; line-height: .8; letter-spacing: -.07em; }
+  .principles-intro { min-height: 88svh; padding: 120px 7% 12vh; }
+  .principles-intro-label { margin-bottom: 16px; font-size: 9px; }
+  .principles-intro-statement { max-width: 420px; font-size: clamp(27px, 8vw, 40px); }
+  .principles-section { grid-template-columns: 1fr; gap: 17px; padding: 34px 7%; }
+  .principles-section h2 { font-size: 13px; }
+  .principles-section p { font-size: 16px; line-height: 1.65; }
+  .principles-closing { min-height: 78svh; margin-top: 9vh; padding: 50px 4%; }
+  .principles-pronunciation { font-size: 35vw; }
+  .principles-closing-wordmark { font-size: clamp(53px, 13vw, 82px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .principles-page *,
+  .principles-page *::before,
+  .principles-page *::after {
+    scroll-behavior: auto !important;
+    transition: none !important;
+  }
+}
