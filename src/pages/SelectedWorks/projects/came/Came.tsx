@@ -10,7 +10,7 @@ import campaign06 from './assets/campaign/image06.webp'
 import campaign07 from './assets/campaign/image07.webp'
 
 import video01 from './assets/campaign/video-01.mp4'
-import video02 from './assets/campaign/video-02.mp4'
+
 
 import website01 from './assets/website/came_home.png'
 import website02 from './assets/website/came_hero.png'
@@ -35,7 +35,6 @@ const campaignMedia: MediaItem[] = [
   { src: campaign03, type: 'image', alt: 'CAME campaign image 03' },
   { src: campaign04, type: 'image', alt: 'CAME campaign image 04' },
   { src: campaign05, type: 'image', alt: 'CAME campaign image 05' },
-  { src: video02, type: 'video', alt: 'CAME campaign film 02' },
   { src: campaign06, type: 'image', alt: 'CAME campaign image 06' },
   { src: campaign07, type: 'image', alt: 'CAME campaign image 07' },
 ]
