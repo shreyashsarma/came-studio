@@ -69,7 +69,7 @@ function Contact({ onBackToArchive }: ContactProps) {
 
       <section className="contact-pronunciation" aria-label="How to pronounce CAME">
         <p>I know you pronounced it wrong from the beginning.</p>
-        <h2>It’s <span>kam.</span> That’s it.</h2>
+        <h2>It’s <span>kam.</span></h2>
       </section>
     </main>
   )
